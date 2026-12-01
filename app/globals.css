@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  margin: 24px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px;
+  font-size: 1.2rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+}
+
+.tips {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tips button {
+  flex: 1;
+  padding: 10px 0;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tips button.active {
+  background: #981e32;
+  border-color: #981e32;
+  color: #ffffff;
+}
+
+.result {
+  margin-top: 8px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.result p {
+  margin: 4px 0;
+}
+
+.each {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.note {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
