@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function money(n) {
   return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
@@ -10,6 +10,28 @@ export default function Home() {
   const [total, setTotal] = useState("");
   const [tip, setTip] = useState("15");
   const [people, setPeople] = useState("2");
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {}
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(saved || (prefersDark ? "dark" : "light"));
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  }
 
   const bill = parseFloat(total);
   const tipPct = parseFloat(tip);
@@ -32,7 +54,12 @@ export default function Home() {
 
   return (
     <main className="card">
-      <h1>Bill Splitter</h1>
+      <div className="header">
+        <h1>Bill Splitter</h1>
+        <button type="button" className="theme-toggle" onClick={toggleTheme}>
+          {theme === "dark" ? "☀️ Light" : "🌙 Dark"}
+        </button>
+      </div>
 
       <label>
         Bill total ($)
